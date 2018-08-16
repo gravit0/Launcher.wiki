@@ -1,0 +1,14 @@
+* Cтроки, байты и т. п. по HInput/HOutput.
+* В скобках длинна для IOHelper.
+
+** Протокол входа.
+Запрос клиента: строка(255) + байты(SecurityHelper.CRYPTO_MAX_LENGTH)
+Ответ сервера: ответ нормы или нет + ascii(-SecurityHelper.TOKEN_STRING_LENGTH)
+
+** Протокол проверки сервера.
+Запрос клиента: строка(64) + ascii(41)
+Ответ сервера: ответ нормы или нет + boolean + PlayerProfile()
+
+** Протокол входа на сервер.
+Запрос клиента: строка(64) + ascii(-SecurityHelper.TOKEN_STRING_LENGTH) + ascii(serverID, 41);
+Ответ сервера: ответ нормы или нет + boolean
